@@ -8,7 +8,7 @@ globalThis.__mongooseConnectionCache = connectionCache;
 
 const connectDB = async () => {
   try {
-    const uri = process.env.MONGO_URI;
+    const uri = process.env.MONGO_URII;
     if (!uri) {
       throw new Error('MONGO_URI is not defined in .env.local');
     }
