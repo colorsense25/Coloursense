@@ -8,6 +8,7 @@ import 'react-loading-skeleton/dist/skeleton.css';
 const AchievementsPage = () => {
   const [achievements, setAchievements] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [limit] = useState(6);
@@ -41,10 +42,23 @@ const AchievementsPage = () => {
           }`
         );
         const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed with status ${res.status}`);
+        }
+
+        if (!Array.isArray(data.data) || !Number.isInteger(data.pagination?.totalPages)) {
+          throw new Error('The achievements API returned an invalid response.');
+        }
+
+        setFetchError('');
         setAchievements(data.data);
         setTotalPages(data.pagination.totalPages);
       } catch (error) {
         console.error('Error fetching achievements:', error);
+        setFetchError('Unable to load achievements. Please try again later.');
+        setAchievements([]);
+        setTotalPages(1);
       } finally {
         setLoading(false);
       }
@@ -174,6 +188,15 @@ const AchievementsPage = () => {
               </motion.div>
             ))}
           </div>
+        ) : fetchError ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-16 text-red-400"
+            role="alert"
+          >
+            {fetchError}
+          </motion.div>
         ) : achievements.length > 0 ? (
           <div className="grid grid-cols-1 gap-8">
             <AnimatePresence>

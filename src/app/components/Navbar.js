@@ -41,7 +41,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'Gallery', href: '/gallery' },
-    { name: 'Achievements', href: '/achievements' },
+    // { name: 'Achievements', href: '/achievements' },
     { name: 'About', href: '/about' },
     { 
       name: 'Verification', 

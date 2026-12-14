@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import teamPhoto from '../../photos/group.png';
 import { 
   FaPalette, 
   FaSpa, 
@@ -294,14 +295,14 @@ export default function Home() {
         <div className="relative">
           {/* Single Team Photo */}
           <motion.div
-            className="relative h-96 md:h-[32rem] w-full rounded-xl overflow-hidden"
+            className="relative h-100 md:h-[50rem] w-full rounded-xl overflow-hidden"
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
             <Image
-              src="https://res.cloudinary.com/dtg4pxws2/image/upload/v1755847860/WhatsApp_Image_2025-08-22_at_12.41.43_PM_kxswrf.jpg"
+              src={teamPhoto}
               alt="Color Sense Team"
               fill
               className="object-cover object-center"
